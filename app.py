@@ -328,4 +328,3 @@ st.caption(
     "For educational purposes only. "
     "This prediction is not an actual bank lending decision."
 )
-```
