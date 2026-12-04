@@ -1,357 +1,213 @@
+```python
 import streamlit as st
 import pandas as pd
 import joblib
 
-# -----------------------------------
+# ==========================================
 # PAGE CONFIGURATION
-# -----------------------------------
+# ==========================================
 
 st.set_page_config(
-    page_title="Loan Approval System",
+    page_title="Finova | Loan Prediction",
     page_icon="🏦",
     layout="wide",
     initial_sidebar_state="collapsed"
 )
 
-# -----------------------------------
+# ==========================================
 # CUSTOM CSS
-# -----------------------------------
+# ==========================================
 
 st.markdown("""
 <style>
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    font-family: 'Inter', sans-serif;
+}
+
 .stApp {
-    background-color: #f4f7fb;
+    background: #f4f7fc;
 }
 
 .block-container {
-    padding-top: 2rem;
-    padding-bottom: 2rem;
-    max-width: 1100px;
+    max-width: 1200px;
+    padding: 1.5rem 2rem 3rem 2rem;
 }
 
-.main-title {
-    text-align: center;
-    color: #12345a;
-    font-size: 38px;
+/* Hide Streamlit Branding */
+
+#MainMenu {
+    visibility: hidden;
+}
+
+footer {
+    visibility: hidden;
+}
+
+header {
+    visibility: hidden;
+}
+
+/* Navigation */
+
+.navbar {
+    background: #ffffff;
+    padding: 17px 25px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    border: 1px solid #e8edf5;
+}
+
+.brand {
+    color: #12376a;
+    font-size: 23px;
     font-weight: 800;
+}
+
+.brand span {
+    color: #3485e8;
+}
+
+.nav-text {
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* Hero Section */
+
+.hero {
+    background: linear-gradient(115deg, #102f5c, #1766b5);
+    padding: 40px;
+    border-radius: 20px;
+    color: white;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: 34px;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #dceaff;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+/* Section Heading */
+
+.section-heading {
+    color: #18365f;
+    font-size: 21px;
+    font-weight: 800;
+    margin-top: 28px;
     margin-bottom: 5px;
 }
 
-.subtitle {
-    text-align: center;
-    color: #64748b;
-    font-size: 16px;
-    margin-bottom: 30px;
-}
-
-.section-title {
-    color: #12345a;
-    font-size: 22px;
-    font-weight: 700;
-    margin-top: 15px;
-    margin-bottom: 15px;
-}
-
-.info-card {
-    background: white;
-    padding: 22px;
-    border-radius: 15px;
-    border: 1px solid #e2e8f0;
+.section-description {
+    color: #8491a5;
+    font-size: 13px;
     margin-bottom: 20px;
 }
 
-.result-success {
-    background: #e8f8ef;
-    border: 2px solid #22c55e;
-    padding: 25px;
+/* Cards */
+
+div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: white;
+    border: 1px solid #e6ebf3;
     border-radius: 15px;
-    text-align: center;
+    padding: 18px;
 }
 
-.result-failure {
-    background: #fff0f0;
-    border: 2px solid #ef4444;
-    padding: 25px;
-    border-radius: 15px;
-    text-align: center;
+/* Labels */
+
+label {
+    color: #334968 !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
 }
 
-.result-title {
-    font-size: 28px;
-    font-weight: bold;
+/* Input fields */
+
+div[data-baseweb="select"] > div,
+div[data-baseweb="input"] > div {
+    border-radius: 9px;
+    border-color: #dce4ef;
+    background: #fbfcfe;
 }
 
-.stButton > button {
+/* Buttons */
+
+.stButton > button,
+.stFormSubmitButton > button {
     width: 100%;
-    height: 50px;
-    background: linear-gradient(90deg, #1456a0, #2878ce);
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
+    height: 49px;
     border-radius: 10px;
+    border: none;
+    background: linear-gradient(100deg, #1766b5, #3288e8);
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background: #104b8a;
+    color: white;
     border: none;
 }
 
-.stButton > button:hover {
-    background: #0d3f78;
-    color: white;
+/* Result Cards */
+
+.success-card {
+    background: #edfbf3;
+    border: 1px solid #a9e8c2;
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
 }
+
+.failure-card {
+    background: #fff1f1;
+    border: 1px solid #ffc5c5;
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+}
+
+.result-heading {
+    font-size: 29px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.result-description {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Footer */
 
 .footer {
     text-align: center;
-    color: #94a3b8;
-    font-size: 13px;
-    margin-top: 40px;
-}
+    color: #8b98aa
 
-</style>
-""", unsafe_allow_html=True)
 
-
-# -----------------------------------
-# LOAD MODEL
-# -----------------------------------
-
-@st.cache_resource
-def load_model():
-    artifacts = joblib.load("loan_approval_model.pkl")
-
-    preprocessor = artifacts["preprocessor"]
-    model = artifacts["model"]
-
-    return preprocessor, model
-
-
-try:
-    preprocessor, model = load_model()
-
-except Exception as e:
-    st.error(f"Unable to load model: {e}")
-    st.stop()
-
-
-# -----------------------------------
-# HEADER
-# -----------------------------------
-
-st.markdown(
-    '<div class="main-title">🏦 Bank Loan Approval System</div>',
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    '<div class="subtitle">Smart Machine Learning Based Loan Eligibility Prediction</div>',
-    unsafe_allow_html=True
-)
-
-st.divider()
-
-st.markdown("""
-<div class="info-card">
-    <h3 style="color:#12345a;">Welcome to Loan Prediction Portal 👋</h3>
-    <p style="color:#64748b;">
-    Enter the applicant's personal, financial and property details.
-    Our Machine Learning model will analyze the information
-    and predict whether the loan is likely to be approved.
-    </p>
-</div>
-""", unsafe_allow_html=True)
-
-
-# -----------------------------------
-# INPUT FORM
-# -----------------------------------
-
-st.markdown(
-    '<div class="section-title">👤 Applicant Information</div>',
-    unsafe_allow_html=True
-)
-
-with st.form("loan_form"):
-
-    col1, col2 = st.columns(2)
-
-    with col1:
-
-        st.subheader("Personal Details")
-
-        gender = st.selectbox(
-            "Gender",
-            ["Male", "Female"]
-        )
-
-        married = st.selectbox(
-            "Marital Status",
-            ["Yes", "No"]
-        )
-
-        dependents = st.selectbox(
-            "Number of Dependents",
-            ["0", "1", "2", "3+"]
-        )
-
-        education = st.selectbox(
-            "Education",
-            ["Graduate", "Not Graduate"]
-        )
-
-        self_employed = st.selectbox(
-            "Self Employed",
-            ["Yes", "No"]
-        )
-
-    with col2:
-
-        st.subheader("Financial Details")
-
-        applicant_income = st.number_input(
-            "Applicant Income",
-            min_value=0,
-            value=5000,
-            step=500
-        )
-
-        coapplicant_income = st.number_input(
-            "Coapplicant Income",
-            min_value=0,
-            value=0,
-            step=500
-        )
-
-        loan_amount = st.number_input(
-            "Loan Amount",
-            min_value=0,
-            value=150,
-            step=10
-        )
-
-        loan_term = st.number_input(
-            "Loan Term (Days)",
-            min_value=1,
-            value=360
-        )
-
-        credit_history = st.selectbox(
-            "Credit History",
-            [1.0, 0.0],
-            format_func=lambda x: "Good" if x == 1.0 else "Poor"
-        )
-
-    st.divider()
-
-    st.subheader("🏠 Property Information")
-
-    property_area = st.selectbox(
-        "Property Area",
-        ["Urban", "Semiurban", "Rural"]
-    )
-
-    st.write("")
-
-    submitted = st.form_submit_button(
-        "🔍 Predict Loan Status"
-    )
-
-
-# -----------------------------------
-# PREDICTION
-# -----------------------------------
-
-if submitted:
-
-    input_data = pd.DataFrame([{
-        "Gender": gender,
-        "Married": married,
-        "Dependents": dependents,
-        "Education": education,
-        "Self_Employed": self_employed,
-        "ApplicantIncome": applicant_income,
-        "CoapplicantIncome": coapplicant_income,
-        "LoanAmount": loan_amount,
-        "Loan_Amount_Term": loan_term,
-        "Credit_History": credit_history,
-        "Property_Area": property_area
-    }])
-
-    try:
-
-        processed_data = preprocessor.transform(input_data)
-
-        prediction = model.predict(processed_data)[0]
-
-        st.divider()
-
-        st.markdown(
-            '<div class="section-title">📊 Prediction Result</div>',
-            unsafe_allow_html=True
-        )
-
-        if prediction == "Y":
-
-            st.markdown("""
-            <div class="result-success">
-                <div class="result-title" style="color:#15803d;">
-                    ✅ Loan Approved!
-                </div>
-                <p style="color:#166534; font-size:16px;">
-                    Congratulations! Based on the provided information,
-                    the model predicts that this loan application
-                    is likely to be approved.
-                </p>
-            </div>
-            """, unsafe_allow_html=True)
-
-        else:
-
-            st.markdown("""
-            <div class="result-failure">
-                <div class="result-title" style="color:#dc2626;">
-                    ❌ Loan Not Approved
-                </div>
-                <p style="color:#991b1b; font-size:16px;">
-                    Based on the provided information,
-                    the model predicts that this loan application
-                    is unlikely to be approved.
-                </p>
-            </div>
-            """, unsafe_allow_html=True)
-
-        # Prediction probability
-        if hasattr(model, "predict_proba"):
-
-            probabilities = model.predict_proba(processed_data)[0]
-
-            approved_index = list(model.classes_).index("Y")
-
-            confidence = probabilities[approved_index] * 100
-
-            st.write("")
-
-            st.metric(
-                "Loan Approval Probability",
-                f"{confidence:.2f}%"
-            )
-
-            st.progress(float(confidence / 100))
-
-        st.caption(
-            "Note: This is a machine learning prediction, "
-            "not an official bank loan approval decision."
-        )
-
-    except Exception as e:
-
-        st.error(f"Prediction Error: {e}")
-
-
-# -----------------------------------
-# FOOTER
-# -----------------------------------
-
-st.markdown("""
-<div class="footer">
-    🏦 Bank Loan Approval Prediction System |
-    Powered by Machine Learning & Streamlit
-</div>
-""", unsafe_allow_html=True)
