@@ -15,6 +15,11 @@ st.markdown("""
 <style>
 .stApp {
     background-color: #F3F7FC;
+    color: #183B63
+}
+
+h1, h2, h3, p, label, span{
+    color: #183B63
 }
 .main-title {
     color: #183B63;
