@@ -7,7 +7,7 @@ import joblib
 # ---------------------------------
 
 st.set_page_config(
-    page_title="LoanWise | Loan Prediction",
+    page_title="Bank Loan Approval Prediction",
     page_icon="🏦",
     layout="centered"
 )
@@ -135,13 +135,13 @@ except Exception as e:
 # ---------------------------------
 
 st.markdown(
-    '<div class="brand">🏦 LoanWise</div>',
+    '<div class="brand">🏦 Bank Loan Approval Prediction</div>',
     unsafe_allow_html=True
 )
 
 st.markdown(
     '<div class="tagline">'
-    'Smart Bank Loan Approval Prediction System'
+    'Enter applicant details to predict loan approval.'
     '</div>',
     unsafe_allow_html=True
 )
