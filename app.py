@@ -7,7 +7,7 @@ import joblib
 # ---------------------------------
 
 st.set_page_config(
-    page_title="Bank Loan Approval Prediction",
+    page_title="Loan Approval Prediction",
     page_icon="🏦",
     layout="centered"
 )
@@ -141,7 +141,7 @@ st.markdown(
 
 st.markdown(
     '<div class="tagline">'
-    'Enter applicant details to predict loan approval.'
+    'Bank Loan Approval Prediction.'
     '</div>',
     unsafe_allow_html=True
 )
