@@ -18,7 +18,7 @@ st.set_page_config(
 # CUSTOM CSS
 # ==========================================
 
-st.markdown("""
+st.markdown(""")
 <style>
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -209,5 +209,3 @@ div[data-baseweb="input"] > div {
 .footer {
     text-align: center;
     color: #8b98aa
-
-
