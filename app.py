@@ -18,6 +18,10 @@ st.markdown("""
     color: #183B63
 }
 
+h2, h3, p, label, span{
+    color: #183B63
+}
+
 .main-title {
     color: #183B63;
     font-size: 36px;
