@@ -135,7 +135,7 @@ except Exception as e:
 # ---------------------------------
 
 st.markdown(
-    '<div class="brand">🏦 Bank Loan Approval Prediction</div>',
+    '<div class="brand">🏦 Loan Approval Prediction</div>',
     unsafe_allow_html=True
 )
 
