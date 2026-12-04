@@ -1,211 +1,193 @@
-```python
+
 import streamlit as st
 import pandas as pd
 import joblib
 
-# ==========================================
-# PAGE CONFIGURATION
-# ==========================================
-
+# Page configuration
 st.set_page_config(
-    page_title="Finova | Loan Prediction",
+    page_title="LoanWise | Loan Prediction",
     page_icon="🏦",
-    layout="wide",
-    initial_sidebar_state="collapsed"
+    layout="centered"
 )
 
-# ==========================================
-# CUSTOM CSS
-# ==========================================
-
-st.markdown(""")
+# Custom CSS
+st.markdown("""
 <style>
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
-* {
-    font-family: 'Inter', sans-serif;
-}
-
 .stApp {
-    background: #f4f7fc;
+    background-color: #F3F7FC;
 }
-
-.block-container {
-    max-width: 1200px;
-    padding: 1.5rem 2rem 3rem 2rem;
-}
-
-/* Hide Streamlit Branding */
-
-#MainMenu {
-    visibility: hidden;
-}
-
-footer {
-    visibility: hidden;
-}
-
-header {
-    visibility: hidden;
-}
-
-/* Navigation */
-
-.navbar {
-    background: #ffffff;
-    padding: 17px 25px;
-    border-radius: 14px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 25px;
-    border: 1px solid #e8edf5;
-}
-
-.brand {
-    color: #12376a;
-    font-size: 23px;
-    font-weight: 800;
-}
-
-.brand span {
-    color: #3485e8;
-}
-
-.nav-text {
-    color: #64748b;
-    font-size: 13px;
-}
-
-/* Hero Section */
-
-.hero {
-    background: linear-gradient(115deg, #102f5c, #1766b5);
-    padding: 40px;
-    border-radius: 20px;
-    color: white;
-    margin-bottom: 25px;
-    position: relative;
-}
-
-.hero h1 {
-    font-size: 34px;
-    font-weight: 800;
-    color: white;
-    margin-bottom: 12px;
-}
-
-.hero p {
-    color: #dceaff;
-    font-size: 15px;
-    line-height: 1.7;
-}
-
-.hero-tag {
-    display: inline-block;
-    background: rgba(255,255,255,0.15);
-    padding: 7px 14px;
-    border-radius: 20px;
-    font-size: 12px;
-    margin-bottom: 12px;
-}
-
-/* Section Heading */
-
-.section-heading {
-    color: #18365f;
-    font-size: 21px;
-    font-weight: 800;
-    margin-top: 28px;
-    margin-bottom: 5px;
-}
-
-.section-description {
-    color: #8491a5;
-    font-size: 13px;
-    margin-bottom: 20px;
-}
-
-/* Cards */
-
-div[data-testid="stVerticalBlockBorderWrapper"] {
-    background: white;
-    border: 1px solid #e6ebf3;
-    border-radius: 15px;
-    padding: 18px;
-}
-
-/* Labels */
-
-label {
-    color: #334968 !important;
-    font-weight: 600 !important;
-    font-size: 13px !important;
-}
-
-/* Input fields */
-
-div[data-baseweb="select"] > div,
-div[data-baseweb="input"] > div {
-    border-radius: 9px;
-    border-color: #dce4ef;
-    background: #fbfcfe;
-}
-
-/* Buttons */
-
-.stButton > button,
-.stFormSubmitButton > button {
-    width: 100%;
-    height: 49px;
-    border-radius: 10px;
-    border: none;
-    background: linear-gradient(100deg, #1766b5, #3288e8);
-    color: white;
-    font-size: 15px;
+.main-title {
+    color: #183B63;
+    font-size: 36px;
     font-weight: 700;
-    transition: 0.3s;
+    text-align: center;
 }
-
-.stButton > button:hover,
-.stFormSubmitButton > button:hover {
-    background: #104b8a;
+.subtitle {
+    color: #64748B;
+    text-align: center;
+    font-size: 16px;
+}
+.section-title {
+    color: #183B63;
+    font-size: 21px;
+    font-weight: 600;
+}
+.result-card {
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+    background-color: white;
+    border: 1px solid #DCE6F1;
+}
+.stButton > button {
+    background-color: #245B91;
     color: white;
+    border-radius: 8px;
+    width: 100%;
+    height: 48px;
+    font-weight: bold;
     border: none;
 }
-
-/* Result Cards */
-
-.success-card {
-    background: #edfbf3;
-    border: 1px solid #a9e8c2;
-    border-radius: 16px;
-    padding: 30px;
-    text-align: center;
+.stButton > button:hover {
+    background-color: #183B63;
+    color: white;
 }
+</style>
+""", unsafe_allow_html=True)
 
-.failure-card {
-    background: #fff1f1;
-    border: 1px solid #ffc5c5;
-    border-radius: 16px;
-    padding: 30px;
-    text-align: center;
-}
+# Load model
+@st.cache_resource
+def load_model():
+    return joblib.load("loan_approval_model.pkl")
 
-.result-heading {
-    font-size: 29px;
-    font-weight: 800;
-    margin-bottom: 10px;
-}
+artifacts = load_model()
+preprocessor = artifacts["preprocessor"]
+model = artifacts["model"]
 
-.result-description {
-    font-size: 14px;
-    line-height: 1.7;
-}
+# Header
+st.markdown(
+    '<div class="main-title">🏦 LoanWise</div>',
+    unsafe_allow_html=True
+)
 
-/* Footer */
+st.markdown(
+    '<div class="subtitle">Smart Bank Loan Approval Prediction</div>',
+    unsafe_allow_html=True
+)
 
-.footer {
-    text-align: center;
-    color: #8b98aa
+st.write("")
+st.info(
+    "Enter applicant details below to get an ML-based loan prediction."
+)
+
+# Application form
+with st.form("loan_form"):
+
+    st.markdown(
+        '<div class="section-title">👤 Personal Information</div>',
+        unsafe_allow_html=True
+    )
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        gender = st.selectbox("Gender", ["Male", "Female"])
+        married = st.selectbox("Married", ["Yes", "No"])
+        dependents = st.selectbox(
+            "Dependents", ["0", "1", "2", "3+"]
+        )
+
+    with col2:
+        education = st.selectbox(
+            "Education", ["Graduate", "Not Graduate"]
+        )
+        self_employed = st.selectbox(
+            "Self Employed", ["Yes", "No"]
+        )
+        property_area = st.selectbox(
+            "Property Area", ["Urban", "Semiurban", "Rural"]
+        )
+
+    st.divider()
+
+    st.markdown(
+        '<div class="section-title">💰 Financial Information</div>',
+        unsafe_allow_html=True
+    )
+
+    col3, col4 = st.columns(2)
+
+    with col3:
+        applicant_income = st.number_input(
+            "Applicant Income", min_value=0, value=5000
+        )
+        loan_amount = st.number_input(
+            "Loan Amount", min_value=0, value=150
+        )
+
+    with col4:
+        coapplicant_income = st.number_input(
+            "Coapplicant Income", min_value=0, value=0
+        )
+        loan_term = st.number_input(
+            "Loan Term (Days)", min_value=1, value=360
+        )
+
+    credit_history = st.selectbox(
+        "Credit History", [1.0, 0.0]
+    )
+
+    st.write("")
+
+    submitted = st.form_submit_button(
+        "🔍 Predict Loan Status",
+        use_container_width=True
+    )
+
+# Prediction result
+if submitted:
+
+    input_data = pd.DataFrame([{
+        "Gender": gender,
+        "Married": married,
+        "Dependents": dependents,
+        "Education": education,
+        "Self_Employed": self_employed,
+        "ApplicantIncome": applicant_income,
+        "CoapplicantIncome": coapplicant_income,
+        "LoanAmount": loan_amount,
+        "Loan_Amount_Term": loan_term,
+        "Credit_History": credit_history,
+        "Property_Area": property_area
+    }])
+
+    try:
+        processed_data = preprocessor.transform(input_data)
+        prediction = model.predict(processed_data)[0]
+
+        st.write("")
+        st.markdown("### 📊 Prediction Result")
+
+        if prediction == "Y":
+            st.success("✅ Loan Approved!")
+            st.write(
+                "The model predicts that this application "
+                "is likely to be approved."
+            )
+        else:
+            st.error("❌ Loan Not Approved")
+            st.write(
+                "The model predicts that this application "
+                "is likely to be rejected."
+            )
+
+    except Exception as e:
+        st.error(f"Prediction error: {e}")
+
+st.divider()
+
+st.caption(
+    "LoanWise | Machine Learning Project | "
+    "For educational purposes only."
+)
+
