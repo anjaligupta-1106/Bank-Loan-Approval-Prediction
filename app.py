@@ -1,11 +1,11 @@
-
+```python
 import streamlit as st
 import pandas as pd
 import joblib
 
-# Page configuration
+# Page Configuration
 st.set_page_config(
-    page_title="LoanWise | Loan Prediction",
+    page_title="LoanWise - Bank Loan Prediction",
     page_icon="🏦",
     layout="centered"
 )
@@ -13,111 +13,162 @@ st.set_page_config(
 # Custom CSS
 st.markdown("""
 <style>
+
 .stApp {
-    background-color: #F3F7FC;
-    color: #183B63
-}
-
-h2, h3, p, label, span{
-    color: #183B63
-}
-
-.main-title {
-    color: #183B63;
-    font-size: 36px;
-    font-weight: 700;
-    text-align: center;
-}
-.subtitle {
-    color: #64748B;
-    text-align: center;
-    font-size: 16px;
-}
-.section-title {
-    color: #183B63;
-    font-size: 21px;
-    font-weight: 600;
-}
-.result-card {
-    padding: 20px;
-    border-radius: 12px;
-    text-align: center;
-    background-color: white;
-    border: 1px solid #DCE6F1;
-}
-.stButton > button {
-    background-color: #245B91;
+    background-color: #121212;
     color: white;
-    border-radius: 8px;
-    width: 100%;
-    height: 48px;
+}
+
+.main .block-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+h1, h2, h3, h4, p, label, span {
+    color: white !important;
+}
+
+.title {
+    text-align: center;
+    font-size: 42px;
     font-weight: bold;
-    border: none;
+    color: #60A5FA !important;
 }
-.stButton > button:hover {
-    background-color: #183B63;
+
+.subtitle {
+    text-align: center;
+    color: #D1D5DB !important;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+.section {
+    color: #60A5FA !important;
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+div[data-baseweb="select"] > div {
+    background-color: #252525;
     color: white;
+    border: 1px solid #444444;
 }
+
+input {
+    background-color: #252525 !important;
+    color: white !important;
+}
+
+.stNumberInput input {
+    color: white !important;
+}
+
+.stButton > button {
+    background-color: #2563EB;
+    color: white !important;
+    border-radius: 10px;
+    border: none;
+    height: 48px;
+    font-size: 16px;
+    font-weight: bold;
+    width: 100%;
+}
+
+.stButton > button:hover {
+    background-color: #1D4ED8;
+    border: 1px solid #60A5FA;
+}
+
+div[data-testid="stForm"] {
+    background-color: #1E1E1E;
+    padding: 22px;
+    border-radius: 15px;
+    border: 1px solid #333333;
+}
+
+div[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+hr {
+    border-color: #444444;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
-# Load model
+
+# Load Model
 @st.cache_resource
 def load_model():
-    return joblib.load("loan_approval_model.pkl")
+    artifacts = joblib.load("loan_approval_model.pkl")
+    return artifacts
 
 artifacts = load_model()
+
 preprocessor = artifacts["preprocessor"]
 model = artifacts["model"]
 
+
 # Header
 st.markdown(
-    '<div class="main-title">🏦 LoanWise</div>',
+    '<div class="title">🏦 LoanWise</div>',
     unsafe_allow_html=True
 )
 
 st.markdown(
-    '<div class="subtitle">Smart Bank Loan Approval Prediction</div>',
+    '<div class="subtitle">Smart Bank Loan Approval Prediction System</div>',
     unsafe_allow_html=True
 )
 
-st.write("")
-st.info(
-    "Enter applicant details below to get an ML-based loan prediction."
-)
+st.info("Welcome! Enter your details below to predict your loan application status.")
 
-# Application form
-with st.form("loan_form"):
+
+# Applicant Form
+with st.form("loan_application"):
 
     st.markdown(
-        '<div class="section-title">👤 Personal Information</div>',
+        '<div class="section">👤 Personal Information</div>',
         unsafe_allow_html=True
     )
 
     col1, col2 = st.columns(2)
 
     with col1:
-        gender = st.selectbox("Gender", ["Male", "Female"])
-        married = st.selectbox("Married", ["Yes", "No"])
+        gender = st.selectbox(
+            "Gender",
+            ["Male", "Female"]
+        )
+
+        married = st.selectbox(
+            "Married",
+            ["Yes", "No"]
+        )
+
         dependents = st.selectbox(
-            "Dependents", ["0", "1", "2", "3+"]
+            "Dependents",
+            ["0", "1", "2", "3+"]
         )
 
     with col2:
         education = st.selectbox(
-            "Education", ["Graduate", "Not Graduate"]
-        )
-        self_employed = st.selectbox(
-            "Self Employed", ["Yes", "No"]
-        )
-        property_area = st.selectbox(
-            "Property Area", ["Urban", "Semiurban", "Rural"]
+            "Education",
+            ["Graduate", "Not Graduate"]
         )
 
-    st.divider()
+        self_employed = st.selectbox(
+            "Self Employed",
+            ["Yes", "No"]
+        )
+
+        property_area = st.selectbox(
+            "Property Area",
+            ["Urban", "Semiurban", "Rural"]
+        )
 
     st.markdown(
-        '<div class="section-title">💰 Financial Information</div>',
+        '<div class="section">💰 Financial Information</div>',
         unsafe_allow_html=True
     )
 
@@ -125,32 +176,43 @@ with st.form("loan_form"):
 
     with col3:
         applicant_income = st.number_input(
-            "Applicant Income", min_value=0, value=5000
+            "Applicant Income",
+            min_value=0,
+            value=5000
         )
+
         loan_amount = st.number_input(
-            "Loan Amount", min_value=0, value=150
+            "Loan Amount",
+            min_value=0,
+            value=150
         )
 
     with col4:
         coapplicant_income = st.number_input(
-            "Coapplicant Income", min_value=0, value=0
+            "Coapplicant Income",
+            min_value=0,
+            value=0
         )
+
         loan_term = st.number_input(
-            "Loan Term (Days)", min_value=1, value=360
+            "Loan Term (Days)",
+            min_value=1,
+            value=360
         )
 
     credit_history = st.selectbox(
-        "Credit History", [1.0, 0.0]
+        "Credit History",
+        [1.0, 0.0]
     )
 
     st.write("")
 
     submitted = st.form_submit_button(
-        "🔍 Predict Loan Status",
-        use_container_width=True
+        "🔍 Predict Loan Status"
     )
 
-# Prediction result
+
+# Prediction
 if submitted:
 
     input_data = pd.DataFrame([{
@@ -169,31 +231,47 @@ if submitted:
 
     try:
         processed_data = preprocessor.transform(input_data)
+
         prediction = model.predict(processed_data)[0]
 
-        st.write("")
-        st.markdown("### 📊 Prediction Result")
+        st.markdown(
+            '<div class="section">📊 Prediction Result</div>',
+            unsafe_allow_html=True
+        )
 
         if prediction == "Y":
+
             st.success("✅ Loan Approved!")
+
             st.write(
-                "The model predicts that this application "
+                "The model predicts that this loan application "
                 "is likely to be approved."
             )
+
         else:
+
             st.error("❌ Loan Not Approved")
+
             st.write(
-                "The model predicts that this application "
+                "The model predicts that this loan application "
                 "is likely to be rejected."
             )
 
     except Exception as e:
-        st.error(f"Prediction error: {e}")
 
+        st.error("Something went wrong during prediction.")
+        st.exception(e)
+
+
+# Footer
 st.divider()
 
-st.caption(
-    "LoanWise | Machine Learning Project | "
-    "For educational purposes only."
+st.markdown(
+    "<center>🏦 LoanWise | Machine Learning Project</center>",
+    unsafe_allow_html=True
 )
 
+st.caption(
+    "Educational project only. Predictions are not actual bank lending decisions."
+)
+```
